@@ -6,7 +6,7 @@ namespace TechVault.Models.Entities;
 
 [Table("bookmarks")]
 [PrimaryKey(nameof(UserId), nameof(LibraryId))]
-public record Bookmark
+public class Bookmark
 {
     [Column("user_id")]
     [ForeignKey(nameof(UserId))]

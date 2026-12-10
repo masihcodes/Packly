@@ -2,7 +2,8 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using TechVault.API.src.DB;
 using TechVault.API.src.Extensions;
-using TODOs.API.src.Middleware;
+using TechVault.API.src.Middleware;
+
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -26,6 +27,23 @@ builder.Services.AddCustomCors(builder.Configuration); // add cors
 
 var app = builder.Build();
 
+app.UseExceptionHandler();
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
 app.UseHttpsRedirection();
+
+app.UseRouting();
+app.UseCors("FrontendClient");
+
+app.UseMiddleware<ApiKey>();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
 
 app.Run();

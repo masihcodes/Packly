@@ -8,7 +8,7 @@ public static class CorsExtensions
 
         services.AddCors(options =>
         {
-            options.AddPolicy("BlazorClient", policy =>
+            options.AddPolicy("FrontendClient", policy =>
             {
                 policy
                     .WithOrigins("https://localhost:4001", "http://localhost:4000")

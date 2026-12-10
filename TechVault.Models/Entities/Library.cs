@@ -5,7 +5,7 @@ using TechVault.Models.Enum;
 namespace TechVault.Models.Entities;
 
 [Table("libraries")]
-public record Library
+public class Library
 {
     [Key]
     [Column("id")]

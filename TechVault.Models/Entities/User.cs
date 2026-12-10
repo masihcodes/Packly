@@ -8,7 +8,7 @@ namespace TechVault.Models.Entities;
 
 [Table("users")]
 [Index(nameof(Email), IsUnique = true)]
-public record User
+public class User
 {
     [Key]
     [Column("id")]

@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Diagnostics;
 using TechVault.Models.DTOs;
 
 
-namespace TODOs.API.src.Middleware;
+namespace TechVault.API.src.Middleware;
 
 public class ExceptionHandler(ILogger<ExceptionHandler> logger, IHostEnvironment env) : IExceptionHandler
 {

@@ -1,6 +1,6 @@
 using TechVault.Models.DTOs;
 
-namespace TODOs.API.src.Middleware;
+namespace TechVault.API.src.Middleware;
 
 public class ApiKey(RequestDelegate next, IConfiguration configuration)
 {
