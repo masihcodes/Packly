@@ -1,0 +1,192 @@
+# ============================================================
+# .NET Build & Publish
+# ============================================================
+
+[Bb]in/
+[Oo]bj/
+[Aa]rtifacts/
+.artifacts/
+[Pp]ublish/
+
+**/.nuget/packages/
+*.nupkg
+*.snupkg
+*.binlog
+
+
+# ============================================================
+# Project-Specific Configuration
+# ============================================================
+
+/TechVault.API/appsettings*.json
+!/TechVault.API/appsettings.example.json
+
+/TechVault.Portal/wwwroot/appsettings.json
+/TechVault.Portal/wwwroot/appsettings.Production.json
+/TechVault.Portal/wwwroot/o.css
+
+
+# ============================================================
+# Local Configuration & Credentials
+# ============================================================
+
+appsettings.[Dd]evelopment.json
+appsettings.[Dd]evelopment.*.json
+appsettings.[Ll]ocal.json
+appsettings.*.[Ll]ocal.json
+appsettings.[Ss]ecrets.json
+appsettings.*.[Ss]ecrets.json
+
+secrets.json
+http-client.private.env.json
+
+*.publishsettings
+*.pubxml.user
+
+*.pfx
+*.p12
+*.key
+*.pem
+
+
+# ============================================================
+# Environment Files
+# ============================================================
+
+.env
+.env.*
+!.env.example
+.envrc.local
+
+
+# ============================================================
+# Frontend Dependencies, Cache & Build Output
+# ============================================================
+
+node_modules/
+.npm/
+.pnpm-store/
+
+**/.yarn/cache/
+**/.yarn/unplugged/
+**/.yarn/install-state.gz
+
+.next/
+.nuxt/
+.output/
+.vite/
+.turbo/
+.cache/
+.parcel-cache/
+.vercel/
+.wrangler/
+
+dist/
+out/
+storybook-static/
+
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
+
+
+# ============================================================
+# Testing, Coverage & Benchmarks
+# ============================================================
+
+[Tt]est[Rr]esults/
+test-results/
+[Cc]overage/
+.nyc_output/
+BenchmarkDotNet.Artifacts/
+
+*.trx
+*.coverage
+*.coveragexml
+
+coverage*.json
+coverage*.xml
+coverage*.info
+TestResult.xml
+lcov.info
+
+playwright-report/
+blob-report/
+
+**/playwright/.auth/
+**/playwright/.cache/
+**/cypress/screenshots/
+**/cypress/videos/
+**/cypress/downloads/
+
+
+# ============================================================
+# Local Databases & Backups
+# ============================================================
+
+pgdata/
+
+*.dump
+*.backup
+*.bak
+*.sql.gz
+
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+*.sqlite
+*.sqlite3
+*.sqlite*-shm
+*.sqlite*-wal
+
+
+# ============================================================
+# IDE & Editor
+# ============================================================
+
+.vs/
+.idea/
+_ReSharper*/
+
+*.DotSettings.user
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+.vscode/
+**/.vscode/*
+!**/.vscode/settings.json
+!**/.vscode/tasks.json
+!**/.vscode/launch.json
+!**/.vscode/extensions.json
+
+
+# ============================================================
+# Operating System
+# ============================================================
+
+.DS_Store
+.AppleDouble
+._*
+Thumbs.db
+Desktop.ini
+
+
+# ============================================================
+# Temporary Files & Logs
+# ============================================================
+
+*.swp
+*.swo
+*~
+*.tmp
+
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
