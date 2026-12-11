@@ -18,6 +18,10 @@ public class Library
     [MinLength(3, ErrorMessage = "Name must be at least 3 characters")]
     public required string Name { get; set; }
 
+    [Column("platform")]
+    [EnumDataType(typeof(Platform))]
+    public required Platform Platform { get; set; }
+
     [Column("category")]
     [Required(ErrorMessage = "Category is required")]
     [MaxLength(50, ErrorMessage = "Category must be less than 50 characters")]
@@ -44,11 +48,9 @@ public class Library
     public string DocUrl { get; set; } = string.Empty;
 
     [Column("image_url")]
-    [Required(ErrorMessage = "Image Url is required")]
     [MaxLength(500, ErrorMessage = "Image Url must be less than 500 characters")]
-    [MinLength(3, ErrorMessage = "Image Url must be at least 3 characters")]
     [Url(ErrorMessage = "Image Url must be a valid URL")]
-    public string ImageUrl { get; set; } = string.Empty;
+    public string? ImageUrl { get; set; }
 
     [Column("created_at")]
     public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;

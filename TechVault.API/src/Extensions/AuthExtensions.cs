@@ -1,9 +1,12 @@
 using System.Security.Claims;
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
+using TechVault.API.src.Services;
 using TechVault.Models.DTOs;
 using TechVault.Models.Enum;
+using TechVault.Models.JWT;
 
 
 namespace TechVault.API.src.Extensions;
@@ -12,19 +15,30 @@ public static class AuthExtensions
 {
     public static void AddJwt(this IServiceCollection service, IConfiguration config)
     {
-        service.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
+        service.AddOptions<JwtOptions>()
+            .Bind(config.GetSection("Jwt"))
+            .Validate(jwt => !string.IsNullOrWhiteSpace(jwt.Key) && Encoding.UTF8.GetByteCount(jwt.Key) >= 32, "Jwt:Key must be at least 32 UTF-8 bytes.")
+            .Validate(jwt => !string.IsNullOrWhiteSpace(jwt.Issuer) && !string.IsNullOrWhiteSpace(jwt.Audience), "Jwt:Issuer and Jwt:Audience are required.")
+            .Validate(jwt => jwt.ExpireMinutes > 0, "Jwt:ExpireMinutes must be greater than zero.")
+            .ValidateOnStart();
+
+        service.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer();
+
+        service.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme).Configure<IOptions<JwtOptions>>((options, jwtOptions) =>
         {
+            var jwt = jwtOptions.Value;
+
             options.MapInboundClaims = false;
             options.TokenValidationParameters = new TokenValidationParameters
             {
                 RequireSignedTokens = true,
                 ValidateIssuerSigningKey = true,
-                IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(config["Jwt:Key"]!)),
+                IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt.Key)),
                 ValidAlgorithms = [SecurityAlgorithms.HmacSha256],
                 ValidateIssuer = true,
-                ValidIssuer = config["Jwt:Issuer"],
+                ValidIssuer = jwt.Issuer,
                 ValidateAudience = true,
-                ValidAudience = config["Jwt:Audience"],
+                ValidAudience = jwt.Audience,
                 ValidateLifetime = true,
                 RequireExpirationTime = true,
                 ClockSkew = TimeSpan.Zero,
@@ -109,7 +123,7 @@ public static class AuthExtensions
         });
 
         service.AddAuthorization();
-        // service.AddScoped<IAuthService, AuthService>();
+        service.AddScoped<IAuthService, AuthService>();
     }
 }
 

@@ -19,6 +19,7 @@ public static class ConfigDB
                 npgsql.CommandTimeout(30);
                 npgsql.MapEnum<Role>("role");
                 npgsql.MapEnum<Status>("status");
+                npgsql.MapEnum<Platform>("platform");
             });
         });
     }

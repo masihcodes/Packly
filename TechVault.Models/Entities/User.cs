@@ -43,6 +43,8 @@ public class User
     [Column("updated_at")]
     public DateTimeOffset UpdatedAt { get; set; } = DateTimeOffset.UtcNow;
 
+    [Column("is_deleted")]
+    public bool IsDeleted { get; set; } = false;
 
     // Navigation properties
     public ICollection<Library> SelfCreatedLibraries { get; set; } = [];

@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using TechVault.API.src.DB;
+using TechVault.API.src.EndPoints;
 using TechVault.API.src.Extensions;
 using TechVault.API.src.Middleware;
 
@@ -37,6 +38,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseStaticFiles();
+
 app.UseRouting();
 app.UseCors("FrontendClient");
 
@@ -45,5 +48,6 @@ app.UseMiddleware<ApiKey>();
 app.UseAuthentication();
 app.UseAuthorization();
 
+app.AuthRoutes();
 
 app.Run();

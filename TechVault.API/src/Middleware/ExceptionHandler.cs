@@ -13,7 +13,7 @@ public class ExceptionHandler(ILogger<ExceptionHandler> logger, IHostEnvironment
 
         var (statusCode, message) = exception switch
         {
-            BadHttpRequestException badReq => (400, string.IsNullOrWhiteSpace(badReq.Message) ? "Invalid request." : badReq.Message),
+            BadHttpRequestException badReq => (badReq.StatusCode, string.IsNullOrWhiteSpace(badReq.Message) ? "Invalid request." : badReq.Message),
 
             ValidationException valEx => (400, string.IsNullOrWhiteSpace(valEx.Message) ? "Validation failed." : valEx.Message),
 
