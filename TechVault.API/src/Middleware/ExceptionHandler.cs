@@ -1,5 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using TechVault.Models.DTOs;
 
 
@@ -16,6 +18,16 @@ public class ExceptionHandler(ILogger<ExceptionHandler> logger, IHostEnvironment
             BadHttpRequestException badReq => (badReq.StatusCode, string.IsNullOrWhiteSpace(badReq.Message) ? "Invalid request." : badReq.Message),
 
             ValidationException valEx => (400, string.IsNullOrWhiteSpace(valEx.Message) ? "Validation failed." : valEx.Message),
+
+            // Map duplicate email violations to 409 Conflict.
+            DbUpdateException
+            {
+                InnerException: PostgresException
+                {
+                    SqlState: PostgresErrorCodes.UniqueViolation,
+                    ConstraintName: "IX_users_email"
+                }
+            } => (StatusCodes.Status409Conflict, "Email is already in use."),
 
             _ => (500, env.IsDevelopment() ? exception.Message : "An unexpected error occurred while processing the request.")
         };

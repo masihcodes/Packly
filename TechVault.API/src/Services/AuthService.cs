@@ -78,13 +78,19 @@ public class AuthService(Db db, IOptions<JwtOptions> jwtOptions) : IAuthService
             user.Name = updateData.Name;
 
         if (!string.IsNullOrWhiteSpace(updateData.Email))
-        {
-            bool emailExists = await db.Users.AnyAsync(u => u.Email == updateData.Email && u.Id != userId, ct);
-            if (!emailExists)
-                user.Email = updateData.Email;
-            else
-                return null;
-        }
+            user.Email = updateData.Email;
+
+        // Database uniqueness handles duplicate emails; the exception handler returns 409 Conflict.
+        // Email uniqueness is enforced when SaveChangesAsync is called.
+
+        // if (!string.IsNullOrWhiteSpace(updateData.Email))
+        // {
+        //     bool emailExists = await db.Users.AnyAsync(u => u.Email == updateData.Email && u.Id != userId, ct);
+        //     if (!emailExists)
+        //         user.Email = updateData.Email;
+        //     else
+        //         return null;
+        // }
 
 
         if (!string.IsNullOrWhiteSpace(updateData.Password))
