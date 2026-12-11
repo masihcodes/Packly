@@ -56,14 +56,14 @@ public class AuthService(Db db, IOptions<JwtOptions> jwtOptions) : IAuthService
         if (string.IsNullOrWhiteSpace(loginData.Email) || string.IsNullOrWhiteSpace(loginData.Password))
             return null;
 
-        User? res = await db.Users.FirstOrDefaultAsync(u => u.Email == loginData.Email, ct);
-        if (res == null) return null;
+        User? user = await db.Users.FirstOrDefaultAsync(u => u.Email == loginData.Email, ct);
+        if (user == null || user.IsDeleted) return null;
 
         var hasher = new PasswordHasher<User>();
-        var result = hasher.VerifyHashedPassword(res, res.Password, loginData.Password);
+        var result = hasher.VerifyHashedPassword(user, user.Password, loginData.Password);
 
         if (result == PasswordVerificationResult.Success || result == PasswordVerificationResult.SuccessRehashNeeded)
-            return GenToken(res);
+            return GenToken(user);
         else
             return null;
     }

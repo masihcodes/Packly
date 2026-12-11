@@ -3,11 +3,12 @@ using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
+using TechVault.API.src.DB;
 using TechVault.API.src.Services;
 using TechVault.Models.DTOs;
 using TechVault.Models.Enum;
 using TechVault.Models.JWT;
-
+using Microsoft.EntityFrameworkCore;
 
 namespace TechVault.API.src.Extensions;
 
@@ -55,7 +56,7 @@ public static class AuthExtensions
                     return Task.CompletedTask;
                 },
 
-                OnTokenValidated = context =>
+                OnTokenValidated = async context =>
                 {
                     string? sub = context.Principal?.FindFirstValue("sub");
                     string? name = context.Principal?.FindFirstValue(ClaimTypes.Name);
@@ -68,7 +69,12 @@ public static class AuthExtensions
                     if (!hasValidId || string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(email) || !hasValidRole)
                         context.Fail("The token does not contain a valid sub, Name, Email, or Role.");
 
-                    return Task.CompletedTask;
+                    var db = context.HttpContext.RequestServices.GetRequiredService<Db>();
+
+                    bool userExists = await db.Users.AnyAsync(user => user.Id == id && !user.IsDeleted, context.HttpContext.RequestAborted);
+
+                    if (!userExists)
+                        context.Fail("The token user does not exist or has been deleted.");
                 },
 
                 OnChallenge = async context =>
