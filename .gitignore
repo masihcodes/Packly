@@ -18,12 +18,12 @@
 # Project-Specific Configuration
 # ============================================================
 
-/TechVault.API/appsettings*.json
-!/TechVault.API/appsettings.example.json
+/Packly.API/appsettings*.json
+!/Packly.API/appsettings.example.json
 
-/TechVault.Portal/wwwroot/appsettings.json
-/TechVault.Portal/wwwroot/appsettings.Production.json
-/TechVault.Portal/wwwroot/o.css
+/Packly.Portal/wwwroot/appsettings.json
+/Packly.Portal/wwwroot/appsettings.Production.json
+/Packly.Portal/wwwroot/o.css
 
 
 # ============================================================

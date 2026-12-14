@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Packly.API/Packly.API.csproj" />
+  <Project Path="Packly.Models/Packly.Models.csproj" />
+</Solution>
