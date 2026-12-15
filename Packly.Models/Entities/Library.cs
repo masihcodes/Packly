@@ -29,8 +29,10 @@ public class Library
     public string? Category { get; set; }
 
     [Column("description")]
+    [Required(ErrorMessage = "Description is required")]
     [MaxLength(500, ErrorMessage = "Description must be less than 500 characters")]
-    public string? Description { get; set; }
+    [MinLength(8, ErrorMessage = "Description must be at least 8 characters")]
+    public required string Description { get; set; }
 
     [Column("install_command")]
     [MaxLength(200, ErrorMessage = "Install Command must be less than 200 characters")]
