@@ -4,6 +4,7 @@ using Packly.API.src.DB;
 using Packly.API.src.EndPoints;
 using Packly.API.src.Extensions;
 using Packly.API.src.Middleware;
+using Packly.API.src.Services;
 
 
 
@@ -26,6 +27,8 @@ builder.Services.AddExceptionHandler<ExceptionHandler>();
 
 builder.Services.AddCustomCors(builder.Configuration); // add cors
 
+
+builder.Services.AddScoped<ILibraryService, LibraryService>();
 
 var app = builder.Build();
 
@@ -50,5 +53,6 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.AuthRoutes();
+app.LibraryRoutes();
 
 app.Run();

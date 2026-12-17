@@ -17,4 +17,6 @@ public record LibraryFilterDto
 
     [EnumDataType(typeof(SortBy))]
     public SortBy SortBy { get; set; } = SortBy.Name;
+
+    public bool OnlyDeleted { get; set; } = false;
 }

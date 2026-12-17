@@ -10,7 +10,7 @@ public record class EditLibraryDto
     public string? Name { get; set; }
 
     [EnumDataType(typeof(Platform))]
-    public Platform Platform { get; set; }
+    public Platform? Platform { get; set; }
 
     [MaxLength(50, ErrorMessage = "Category must be less than 50 characters")]
     public string? Category { get; set; }

@@ -17,5 +17,7 @@ public record LibraryResDto
     public Status Status { get; set; }
     public Guid OwnerId { get; set; }
     public required string OwnerName { get; set; }
-    public string? Note { get; set; }
+
+    public DateTimeOffset? DeletedAt { get; set; }
+    public bool? IsDeleted { get; set; }
 }

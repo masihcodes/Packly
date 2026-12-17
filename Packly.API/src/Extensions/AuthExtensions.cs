@@ -67,12 +67,20 @@ public static class AuthExtensions
                     bool hasValidRole = role is not null && Enum.IsDefined(typeof(Role), role);
 
                     if (!hasValidId || string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(email) || !hasValidRole)
+                    {
                         context.Fail("The token does not contain a valid sub, Name, Email, or Role.");
+                        return;
+                    }
+
 
 
                     var db = context.HttpContext.RequestServices.GetRequiredService<Db>();
                     bool userExists = await db.Users.AnyAsync(user => user.Id == id && !user.IsDeleted, context.HttpContext.RequestAborted);
-                    if (!userExists) context.Fail("The token user does not exist or has been deleted.");
+                    if (!userExists)
+                    {
+                        context.Fail("The token user does not exist or has been deleted.");
+                        return;
+                    }
                 },
 
                 OnChallenge = async context =>
