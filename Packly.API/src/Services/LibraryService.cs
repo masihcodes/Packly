@@ -10,14 +10,6 @@ namespace Packly.API.src.Services;
 
 public interface ILibraryService
 {
-    // Task<PagedResDto<LibraryResDto>> GetPublicLibrariesAsync(LibraryFilterDto filter, CancellationToken ct);
-    // Task<PagedResDto<LibraryResDto>> GetOwnedLibrariesAsync(Guid userId, LibraryFilterDto filter, CancellationToken ct);
-    // Task<PagedResDto<LibraryResDto>> GetAdminLibrariesAsync(Guid userId, LibraryFilterDto filter, CancellationToken ct);
-    // Task<LibraryResDto?> GetLibraryAsync(Guid userId, string role, Guid LibraryId, CancellationToken ct);
-    // Task<LibraryResDto?> CreateLibraryAsync(Guid userId, CreateLibraryDto dto, CancellationToken ct);
-    // Task<LibraryResDto?> EditLibraryAsync(Guid userId, Guid libraryId, EditLibraryDto dto, CancellationToken ct);
-    // Task<LibraryResDto?> DeleteLibraryAsync(Guid userId, Guid libraryId, CancellationToken ct);
-
     Task<PagedResDto<LibraryResDto>> GetPublicLibrariesAsync(LibraryFilterDto filter, CancellationToken ct);
     Task<PagedResDto<LibraryResDto>> GetOwnedLibrariesAsync(Guid userId, LibraryFilterDto filter, CancellationToken ct);
     Task<PagedResDto<LibraryResDto>> GetAdminLibrariesAsync(LibraryFilterDto filter, CancellationToken ct);
@@ -66,12 +58,13 @@ public class LibraryService(Db db) : ILibraryService
 
 
 
+
     public async Task<LibraryResDto?> GetLibraryAsync(Guid userId, Role role, Guid libraryId, CancellationToken ct)
     {
         var query = db.Libraries.Where(l => l.Id == libraryId);
 
         if (role != Role.Admin)
-            query = query.Where(l => l.OwnerId == userId && !l.IsDeleted);
+            query = query.Where(l => !l.IsDeleted && (l.Status == Status.Public || l.OwnerId == userId));
 
         return await query.Select(l => new LibraryResDto
         {
@@ -160,6 +153,9 @@ public class LibraryService(Db db) : ILibraryService
             lib.ImageUrl = dto.ImageUrl;
 
         lib.UpdatedAt = DateTimeOffset.UtcNow;
+
+        if (role != Role.Admin)
+            lib.Status = Status.Pending;
 
         await db.SaveChangesAsync(ct);
 

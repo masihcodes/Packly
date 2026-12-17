@@ -54,5 +54,6 @@ app.UseAuthorization();
 
 app.AuthRoutes();
 app.LibraryRoutes();
+app.BookmarkRoutes();
 
 app.Run();
